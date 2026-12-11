@@ -1,0 +1,12 @@
+<script>
+for(const input of document.querySelectorAll('input[type=password]')){
+ const wrap=document.createElement('div');wrap.className='champ-secret';input.before(wrap);wrap.append(input);
+ const btn=document.createElement('button');btn.type='button';btn.className='oeil';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ btn.setAttribute('aria-label','Afficher le mot de passe');btn.setAttribute('aria-pressed','false');wrap.append(btn);
+ btn.onclick=()=>{const afficher=input.type==='password';input.type=afficher?'text':'password';btn.setAttribute('aria-pressed',String(afficher));btn.setAttribute('aria-label',afficher?'Masquer le mot de passe':'Afficher le mot de passe');};
+ if(input.autocomplete==='new-password' && input.name!=='Confirmation'){
+ const indication=document.createElement('small');indication.className='force';indication.setAttribute('aria-live','polite');wrap.after(indication);
+ input.addEventListener('input',()=>{const s=input.value;indication.textContent=!s?'':s.length<8||!/[0-9]/.test(s)||!/[a-zà-ÿ]/i.test(s)?'Force faible · 8 caractères, une lettre et un chiffre minimum.':s.length>=12?'Force élevée':'Force moyenne';});
+ }
+}
+</script>

@@ -1,0 +1,1 @@
+﻿@{ViewData["Title"]="Activer mon compte";}<section class="fiche"><h1>Activer mon compte</h1><form asp-action="Activer" asp-route-returnUrl="@Context.Request.Query["returnUrl"]" method="post"><input type="hidden" name="token" value="@ViewBag.Token"/><button class="btn btn-primary">Confirmer l’activation</button></form></section>

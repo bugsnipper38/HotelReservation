@@ -1,0 +1,4 @@
+@model Recherche
+<form asp-controller="Home" asp-action="Chambres" method="get" class="recherche"><div asp-validation-summary="All" class="text-danger"></div><div class="row g-3 align-items-end">
+<div class="col-6 col-md"><label asp-for="Arrivee" class="form-label"></label><input asp-for="Arrivee" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required/></div><div class="col-6 col-md"><label asp-for="Depart" class="form-label"></label><input asp-for="Depart" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required/></div><div class="col-6 col-md"><label asp-for="Adultes" class="form-label"></label><input asp-for="Adultes" type="number" class="form-control" required/></div><div class="col-6 col-md"><label asp-for="Enfants" class="form-label"></label><input asp-for="Enfants" type="number" class="form-control" required/></div>
+<div class="col-auto"><button class="btn btn-primary">Rechercher</button></div></div></form>

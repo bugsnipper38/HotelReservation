@@ -1,0 +1,9 @@
+@model Recherche
+@{ViewData["Title"]="Accueil";}
+<section class="banniere"><div><h1>Votre prochain séjour<br>commence ici.</h1></div><div class="arcade" aria-hidden="true"><i></i><i></i><i></i></div></section>
+<div class="recherche-accueil"><partial name="_Recherche" model="Model"/></div>
+<section class="avantages" aria-label="Les atouts du séjour"><div><b aria-hidden="true">☾</b><h2>Confort</h2><p>Choisissez la capacité et les équipements qui vous conviennent.</p></div><div><b aria-hidden="true">⌖</b><h2>Emplacement</h2><p>Retrouvez les informations de l’hôtel pour préparer votre venue.</p></div><div><b aria-hidden="true">✓</b><h2>Réservation facile</h2><p>Consultez vos dates et le montant du séjour avant de confirmer.</p></div></section>
+<section><div class="section-titre"><h2>Nos chambres</h2><a asp-action="Chambres">Voir les disponibilités →</a></div><div id="apercu" aria-live="polite"></div></section>
+<script>
+(async()=>{try{const url=document.querySelector('.section-titre a').href;const r=await fetch(url);if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');const cards=[...doc.querySelectorAll('.chambres-grille article')].slice(0,3);const cible=document.querySelector('#apercu');cible.className='chambres-grille';for(const card of cards)cible.append(document.importNode(card,true));if(!cards.length)cible.textContent='Aucune chambre disponible aux dates proposées.';}catch{}})();
+</script>

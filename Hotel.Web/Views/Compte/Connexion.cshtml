@@ -1,0 +1,7 @@
+@model Connexion
+@{ViewData["Title"]="Connexion";}
+<section class="fiche"><h1>Connexion</h1><form method="post" asp-action="Connexion" asp-route-returnUrl="@Context.Request.Query["returnUrl"]"><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email"  class="form-control"/><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" autocomplete="current-password" class="form-control"/><span asp-validation-for="Password" class="text-danger"></span></div>
+<label class="form-check mb-3"><input asp-for="Persistant" class="form-check-input"/> Se souvenir de moi</label>
+<button class="btn btn-primary">Se connecter</button></form>
+<a class="d-inline-block mt-3" asp-action="Inscription" asp-route-returnUrl="@Context.Request.Query["returnUrl"]">Créer un compte</a></section>

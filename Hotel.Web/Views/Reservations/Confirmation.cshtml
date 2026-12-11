@@ -1,0 +1,2 @@
+@model Fiche
+@{ViewData["Title"]="Confirmation";}<section class="fiche"><span class="succes-icone" aria-hidden="true">✓</span><h1 class="mt-3">Réservation créée</h1><p>Votre code de réservation <strong class="confirmation-code">@Model.Code</strong></p><p role="status" data-etat-email="@Url.Action("EtatEmail",new{id=Model.Id})">Envoi du bon de réservation en cours…</p><a class="btn btn-primary" asp-action="Bon" asp-route-id="@Model.Id">Télécharger le bon PDF</a> <a class="btn" asp-action="Detail" asp-route-id="@Model.Id">Voir ma réservation</a></section>

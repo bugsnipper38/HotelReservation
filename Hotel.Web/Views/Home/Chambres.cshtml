@@ -1,0 +1,9 @@
+﻿@model Recherche
+@inject IConfiguration Config
+@{ViewData["Title"]="Chambres";}
+<h1>Chambres disponibles</h1><partial name="_Recherche" model="Model"/>
+@if(Model.Offres.Count==0 && ViewData.ModelState.IsValid){<p class="etat-vide">Aucune chambre disponible pour ces dates et ce nombre de voyageurs. Essayez d’autres dates.</p>}
+<div class="chambres-grille">@foreach(var t in Model.Offres){<article class="card chambre">
+@if(t.Image!=null){<img class="photo" src="@t.Image" alt="@t.Libelle"/>}else{<div class="photo sans-photo" aria-hidden="true"><div class="arcade"><i></i><i></i><i></i></div></div>}
+<div class="card-body"><p class="capacite">@t.Capacite personne(s)</p><h2>@t.Libelle</h2><p>@t.Description</p><div class="equipements">@foreach(var e in (t.Equipements??"").Split(new[]{',',';'},StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries)){<span><img src="~/images/check2.svg" width="16" height="16" alt="" /> @e</span>}</div><p class="tarif">Prix de base · @t.Prix.ToString("N2") @Config["Hotel:Devise"] / nuit</p></div>
+<div class="card-footer"><strong>Séjour · @t.Total.ToString("N2") @Config["Hotel:Devise"]</strong><a class="btn btn-primary" asp-controller="Reservations" asp-action="Reserver" asp-route-chambreId="@t.ChambreId" asp-route-arrivee="@Model.Arrivee.ToString("yyyy-MM-dd")" asp-route-depart="@Model.Depart.ToString("yyyy-MM-dd")" asp-route-adultes="@Model.Adultes" asp-route-enfants="@Model.Enfants">Réserver</a></div></article>}</div>

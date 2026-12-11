@@ -1,0 +1,11 @@
+@model Profil
+@{ViewData["Title"]="Mon profil";}
+<section class="fiche"><h1>Mon profil</h1><form method="post" asp-action="Profil" asp-route-returnUrl="@Context.Request.Query["returnUrl"]"><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="mb-3"><label asp-for="Nom" class="form-label"></label><input asp-for="Nom"  class="form-control"/><span asp-validation-for="Nom" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Prenom" class="form-label"></label><input asp-for="Prenom"  class="form-control"/><span asp-validation-for="Prenom" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Telephone" class="form-label"></label><input asp-for="Telephone"  class="form-control"/><span asp-validation-for="Telephone" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Actuel" class="form-label"></label><input asp-for="Actuel" autocomplete="current-password" class="form-control"/><span asp-validation-for="Actuel" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Nouveau" class="form-label"></label><input asp-for="Nouveau" autocomplete="new-password" class="form-control"/><span asp-validation-for="Nouveau" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Confirmation" class="form-label"></label><input asp-for="Confirmation" autocomplete="new-password" class="form-control"/><span asp-validation-for="Confirmation" class="text-danger"></span></div>
+
+<button class="btn btn-primary">Enregistrer</button></form>
+</section>
